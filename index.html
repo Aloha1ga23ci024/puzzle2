@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love.decrypt() 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .keyword { color: #c678dd; }
+        .function { color: #61afef; }
+        .string { color: #98c379; }
+        .comment { color: #5c6370; font-style: italic; }
+        .number { color: #d19a66; }
+
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            margin: 15px 0;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .hint {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+            font-size: 0.9em;
+        }
+
+        .success {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+
+        .success h2 {
+            color: #667eea;
+            margin: 20px 0;
+            font-size: 2em;
+        }
+
+        .success p {
+            color: #666;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .heart {
+            font-size: 4em;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .error {
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="puzzle">
+            <h1>💻 Love.decrypt()</h1>
+            <p class="subtitle">A coding challenge from someone who loves you 💕</p>
+
+            <div class="question">
+                <strong>🧩 Your Mission:</strong>
+                <p>Study the code below and figure out what the final output would be!</p>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">function</span> <span class="function">myFeelings</span>() {
+    <span class="keyword">let</span> heart = [<span class="string">'L'</span>, <span class="string">'O'</span>, <span class="string">'V'</span>, <span class="string">'E'</span>];
+    <span class="keyword">let</span> message = <span class="string">''</span>;
+    
+    <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i < heart.length; i++) {
+        message += heart[i];
+    }
+    
+    <span class="keyword">let</span> you = <span class="string">'YOU'</span>;
+    <span class="keyword">let</span> result = message + <span class="string">' '</span> + you;
+    
+    <span class="keyword">return</span> result;
+}
+
+<span class="comment">// What does this function return?</span>
+<span class="function">console.log</span>(myFeelings());
+            </div>
+
+            <div class="hint">
+                💡 <strong>Hint:</strong> Think about what happens when we loop through the array and concatenate the strings!
+            </div>
+
+            <label for="answer"><strong>Enter your answer:</strong></label>
+            <input type="text" id="answer" placeholder="Type the output here..." />
+            <div class="error" id="error">Hmm, not quite! Try again 💪</div>
+            <button onclick="checkAnswer()">🔓 Decrypt My Heart</button>
+        </div>
+
+        <div class="success" id="success">
+            <div class="heart">❤️</div>
+            <h2>You solved it! 🎉</h2>
+            <p>
+                You're absolutely right!<br>
+                The answer is <strong>LOVE YOU</strong><br><br>
+                And that's exactly what I wanted to tell you...<br>
+                <strong style="color: #667eea; font-size: 1.4em;">I LOVE YOU! 💕</strong>
+            </p>
+            <p style="margin-top: 30px; font-size: 1em; color: #999;">
+                🎁 Now, about that gift... 😊
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const answer = document.getElementById('answer').value.trim().toUpperCase();
+            const correctAnswers = ['LOVE YOU', 'LOVEYOU'];
+            
+            if (correctAnswers.includes(answer.replace(/\s+/g, ' '))) {
+                document.getElementById('puzzle').style.display = 'none';
+                document.getElementById('success').style.display = 'block';
+            } else {
+                const errorDiv = document.getElementById('error');
+                errorDiv.style.display = 'block';
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        document.getElementById('answer').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
